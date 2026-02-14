@@ -1,0 +1,96 @@
+                          ┌────────────┐
+                          │   Any      │  ← Top of the hierarchy
+                          └────┬───────┘
+            ┌─────────────────┴─────────────────┐
+            │                                   │
+        ┌───▼────┐                         ┌────▼───┐
+        │  AnyVal│                         │ AnyRef │ ← All reference types (like Java objects)
+        └───┬────┘                         └────┬───┘
+    ┌───────┴────────┐                      ┌───▼────────┐
+    │ Value types    │                      │   Null     │ ← Only subclass of AnyRef
+    └───────────────┘                      └────────────┘
+            └──────────────┐
+                       ┌───▼───┐
+                       │ Nothing│ ← Bottom of hierarchy (subtype of all types)
+                       └───────┘
+🔝 1. Any – The Supertype of All Types
+The root of Scala’s type hierarchy.
+
+Every type in Scala inherits from Any.
+
+val x: Any = 42        // Int is a subtype of Any
+val y: Any = "Scala"   // String is also a subtype of Any
+
+
+🔢 2. AnyVal – Value Types (Primitives)
+Subtypes of Any
+
+Immutable and stored on the stack (efficient)
+
+Includes:
+
+Type	Description
+Int	Integer
+Double	Floating-point
+Char	Character
+Boolean	true or false
+Byte	8-bit integer
+Short	16-bit integer
+Long	64-bit integer
+Float	32-bit float
+Unit	Like void in Java, represents no meaningful value
+Nothing	Subtype of everything, useful in empty collections or errors
+
+Example:
+val a: Int = 10
+val b: Boolean = true
+val c: Unit = println("Hello")  // returns ()
+🧱 3. AnyRef – Reference Types (Objects)
+Also called reference types
+
+Superclass of all user-defined classes, case classes, and Java objects
+
+Equivalent to Java’s java.lang.Object
+class Person(name: String)
+val p: AnyRef = new Person("Ayaan")
+Built-in classes like String, List, Map, etc., are also AnyRef.
+
+🕳️ 4. Null – Singleton for Null Reference
+Subtype of AnyRef, but not of AnyVal
+
+Represents a null reference (like Java's null)
+
+Not used often in modern Scala (prefer Option)
+
+val x: String = null      // OK
+val y: Int = null         // ❌ Error — Int is a value type
+🔚 5. Nothing – The Bottom Type
+Subtype of every other type
+
+Has no instances
+
+Useful for:
+
+Non-returning expressions (e.g., throw)
+
+Empty collections
+
+def fail(): Nothing = throw new RuntimeException("Error")
+
+val list: List[Nothing] = Nil
+💡 Summary Table
+Type	Role	Examples
+Any	Supertype of all types	All values
+AnyVal	Primitive types	Int, Double, Boolean
+AnyRef	All reference types (classes)	String, List, Person
+Unit	"No value" (like void)	Returned by println()
+Null	Only valid for AnyRef types	Used with String = null
+Nothing	Subtype of everything	Return type of throw
+
+🧠 Visual Analogy
+Level	Scala Type	Analogy
+Top	Any	Universe: everything fits
+Mid	AnyVal, AnyRef	Stars vs Planets (value vs objects)
+Low	Null	Dead object pointer
+Bottom	Nothing	Black hole: accepts everything, returns nothing
+

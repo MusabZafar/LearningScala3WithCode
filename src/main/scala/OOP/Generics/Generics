@@ -1,0 +1,113 @@
+🧠 What Are Generics?
+Generics let you write reusable code that works with any type — instead of repeating the same logic for different types like Int, String, or custom classes.
+
+❌ Without Generics (Repetition)
+
+class IntBox(val value: Int) {
+  def get: Int = value
+}
+
+class StringBox(val value: String) {
+  def get: String = value
+}
+You're writing the same code twice, just changing the type. Wasteful and rigid.
+
+✅ With Generics (Reusable)
+
+class Box[T](val value: T) {
+  def get: T = value
+}
+Now you can use:
+val intBox = new Box
+val strBox = new Box[String]("Hello")
+
+✔ Works for any type.
+✔ Only write once.
+✔ Type-safe: Box[Int] can only hold Int.
+
+🏷️ What is [T]?
+It's a type parameter — like a variable, but for types.
+Commonly used letters:
+T (Type)
+A, B, C (for multiple types)
+K, V (for Key, Value in maps)
+
+🛠 Where Can You Use Generics?
+1️⃣ Generic Class
+class Container[T](value: T) {
+  def get: T = value
+}
+
+
+2️⃣ Generic Method
+def identity[A](x: A): A = x
+val result = identity("Scala") // result: String
+val number = identity(42)      // result: Int
+
+
+3️⃣ Multiple Type Parameters
+class Pair[A, B](val first: A, val second: B)
+val p = new Pair("Name", 123)
+
+🔄 Why Use Generics?
+| Without Generics            | With Generics                     |
+| --------------------------- | --------------------------------- |
+| Code repeated for each type | One version works for all types   |
+| No compile-time type safety | Compiler ensures type correctness |
+| Hard to extend or reuse     | Easy to build libraries and APIs  |
+
+💡 Real-World Example: Bank Box
+class BankBox[T](val content: T) {
+  def open(): T = content
+}
+val cashBox = new BankBox[Double](5000.0)
+val userBox = new BankBox[String]("Customer123")
+
+
+🔤 What are A, B, C?
+These are just names for type parameters — like T, but often used when:
+You have more than one type.
+You want the names to be short and easy to distinguish.
+They do not mean anything special by themselves — you can name them X, UserType, or even BananaType (but shorter names are the convention).
+
+🎯 When to Use A, B, C?
+✅ When you have a class or method that deals with multiple different types.
+
+🧾 Real-World Example: Bank Transaction Record
+class TransactionRecord[A, B](val user: A, val amount: B) {
+  def describe(): String = s"$user performed a transaction of $amount"
+}
+
+val record1 = new TransactionRecord[String, Double]("Ali", 2500.50)
+val record2 = new TransactionRecord[Int, String](101, "500 PKR")
+A represents user type (e.g., name or ID)
+B represents amount type (e.g., numeric or string)
+You’re saying:
+“Hey Scala, I want this class to work for two arbitrary types, but I don’t care what they are. Just keep them consistent.”
+📦 Another Example: Generic Key-Value Pair
+
+class Pair[K, V](val key: K, val value: V) {
+  def describe(): String = s"Key: $key, Value: $value"
+}
+val userAge = new Pair[String, Int]("Ali", 30)
+val auth = new Pair[Int, Boolean](12345, true)
+
+
+✅ Summary Table
+| Letter | Conventionally Used For    | Example                   |
+| ------ | -------------------------- | ------------------------- |
+| `T`    | Type (default single type) | `Box[T]`                  |
+| `A, B` | Multiple generic types     | `Pair[A, B]`, `Map[K, V]` |
+| `K, V` | Key and Value (in maps)    | `Map[K, V]`               |
+
+🔸 You can use any name, but short letters are standard and clean.
+
+🧠 Quick Analogy
+Just like you use:
+🧠 Quick Analogy
+Just like you use:
+def add(x: Int, y: Int): Int = x + y
+You can use:
+def merge[A, B](x: A, y: B): String = s"$x and $y"
+Types A and B are like variables for data types, just like x and y are variables for values.
+
